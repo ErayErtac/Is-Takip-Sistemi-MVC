@@ -1,0 +1,64 @@
+﻿html,
+body {
+    height: 100%;
+    background-color: #e6f8f9; /* açık turkuaz arka plan */
+    color: #212529;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.form-signin {
+    max-width: 500px;
+    padding: 2rem;
+    background-color: #ffffff; /* beyaz kart görünümü */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    margin-top: 2rem;
+}
+
+    .form-signin h1 {
+        color: #000000; /* başlık siyah */
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .form-signin .form-floating:focus-within {
+        z-index: 2;
+    }
+
+    .form-signin input[type="text"],
+    .form-signin input[type="password"] {
+        margin-bottom: 16px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 12px;
+        font-size: 16px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-signin input:focus {
+        border-color: #3fbfbf;
+        box-shadow: 0 0 0 0.2rem rgba(63, 191, 191, 0.25);
+    }
+
+/* Giriş butonu - sarı-turuncu */
+.btn-primary {
+    background-color: #dda626 !important;
+    border: none;
+    font-weight: 600;
+    padding: 10px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: #bf8e1d !important;
+    }
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    border-radius: 6px;
+    margin-top: 10px;
+}

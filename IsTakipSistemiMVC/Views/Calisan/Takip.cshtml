@@ -1,0 +1,29 @@
+﻿<link href="~/Content/admin-panel.css" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Takip";
+    Layout = "~/Views/Shared/_LayoutCalisan.cshtml";
+
+    @model IsTakipSistemiMVC.Models.IsDurumModel
+}
+
+<div class="container mt-5">
+    @foreach (var isDurum in Model.isDurumlar)
+    {
+        <div class="card shadow-lg border-0 rounded-4 mb-4">
+            <div class="card-header bg-dark text-white text-center rounded-top-4">
+                <h5 class="mb-0">@isDurum.isBaslik</h5>
+            </div>
+
+            <div class="card-body px-4 py-3">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>İş Açıklaması:</strong> @isDurum.isAciklama</li>
+                    <li class="list-group-item"><strong>İletilen Tarih:</strong> @isDurum.iletilenTarih</li>
+                    <li class="list-group-item"><strong>Yapılan Tarih:</strong> @isDurum.yapilanTarih</li>
+                    <li class="list-group-item"><strong>İş Durumu:</strong> @isDurum.durumAd</li>
+                    <li class="list-group-item"><strong>İş Yorumu:</strong> @isDurum.isYorum</li>
+                </ul>
+            </div>
+        </div>
+    }
+</div>

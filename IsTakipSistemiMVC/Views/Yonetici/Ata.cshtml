@@ -1,0 +1,44 @@
+﻿<link href="~/Content/admin-panel.css" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Ata";
+    Layout = "~/Views/Shared/_LayoutYonetici.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h5 class="mb-0">@ViewBag.birimAd birimi için atama işlemi</h5>
+        </div>
+
+        <div class="card-body px-4 py-4">
+            @using (Html.BeginForm("Ata", "Yonetici", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label for="isBaslik" class="form-label">İş Başlığını Giriniz</label>
+                    <input type="text" class="form-control" id="isBaslik" name="isBaslik">
+                </div>
+
+                <div class="mb-3">
+                    <label for="isAciklama" class="form-label">İş Açıklamasını Giriniz</label>
+                    <input type="text" class="form-control" id="isAciklama" name="isAciklama">
+                </div>
+
+                <div class="mb-4">
+                    <label for="selectPer" class="form-label">Çalışan Seçiniz</label>
+                    <select class="form-select" name="selectPer" id="selectPer">
+                        @foreach (var personel in ViewBag.personeller)
+                        {
+                            <option value="@personel.personelId">@personel.personelAdSoyad</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="text-end">
+                    <button class="btn btn-primary px-4" type="submit">İş Ata</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

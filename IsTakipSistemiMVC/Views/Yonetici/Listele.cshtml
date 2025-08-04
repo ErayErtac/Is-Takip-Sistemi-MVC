@@ -1,0 +1,53 @@
+﻿<link href="~/Content/admin-panel.css" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Listele";
+    Layout = "~/Views/Shared/_LayoutYonetici.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="mb-4 text-center">
+        <h3 class="fw-bold">@ViewBag.personel.personelAdSoyad Çalışanının İşleri</h3>
+    </div>
+
+    @if (ViewBag.isSayisi != 0)
+    {
+        foreach (var i in ViewBag.isler)
+        {
+            <div class="card shadow-lg border-0 rounded-4 mb-4">
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h5 class="mb-0">@i.isBaslik</h5>
+                </div>
+
+                <div class="card-body px-4 py-3">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>İş Açıklaması:</strong> @i.isAciklama</li>
+                        <li class="list-group-item"><strong>İletilen Tarih:</strong> @i.iletilenTarih.ToString("dd MMMM yyyy HH:mm")</li>
+                        <li class="list-group-item">
+                            <strong>Yapılan Tarih:</strong> @(i.yapilanTarih != null ? i.yapilanTarih.ToString("dd MMMM yyyy HH:mm") : "Henüz Tamamlanmadı")
+                        </li>
+                        <li class="list-group-item"><strong>İş Durumu:</strong> @i.Durumlar.durumAd</li>
+                        <li class="list-group-item"><strong>İş Yorumu:</strong> @i.isYorum</li>
+                    </ul>
+
+                    <div class="card-footer text-end">
+                        @using (Html.BeginForm("IsSil", "Yonetici", FormMethod.Post))
+                        {
+                            <input type="hidden" name="isId" value="@i.isId" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Bu işi silmek istediğinize emin misiniz?');">Sil</button>
+                        }
+                    </div>
+
+
+
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info text-center rounded-4 shadow-sm" role="alert">
+            <strong>Bilgi:</strong> Henüz <strong>@ViewBag.personel.personelAdSoyad</strong> çalışanına ait bir iş bulunmamaktadır.
+        </div>
+    }
+</div>

@@ -1,0 +1,131 @@
+﻿/* admin-panel.css */
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* Navbar özel rengi */
+.navbar-custom {
+    background-color: #3fbfbf;
+}
+
+    /* Navbar içeriği beyaz */
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+        color: black;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+        /* Hover olunca sarı-turuncu */
+        .navbar-custom .nav-link:hover {
+            color: #dda626;
+        }
+
+/* Aktif sayfa linki */
+.nav-link.active {
+    color: #dda626 !important;
+}
+
+/* Birim mesajı kutusu */
+.birim-mesaj {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px 30px;
+    background-color: #fef8ea; /* açık sarımsı arka plan */
+    border-left: 6px solid #dda626;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+    .birim-mesaj h2 {
+        color: #000;
+        font-size: 1.6rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+/* Kartlara stil */
+.card {
+    border-radius: 16px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: none;
+}
+
+/* Kart başlığı */
+.card-header {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Kart içeriği */
+.card-body {
+    background-color: #ffffff;
+}
+
+/* Liste elemanları daha net görünüm */
+.list-group-item {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 16px;
+}
+
+    /* Son elemanda alt çizgi olmasın */
+    .list-group-item:last-child {
+        border-bottom: none;
+    }
+
+/* Buton stilleri */
+.btn-primary,
+.btn-outline-primary,
+.btn-secondary,
+.btn-outline-secondary,
+.btn-success,
+.btn-outline-success,
+.btn-info,
+.btn-outline-info {
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    /* Buton renk geçişleri */
+    .btn-outline-primary:hover {
+        background-color: #0d6efd;
+        color: #fff;
+        border-color: #0d6efd;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        color: #fff;
+        border-color: #6c757d;
+    }
+
+    .btn-outline-success:hover {
+        background-color: #198754;
+        color: #fff;
+        border-color: #198754;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #0dcaf0;
+        color: #fff;
+        border-color: #0dcaf0;
+    }
+
+/* Form-select (dropdown) stil */
+.form-select {
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+/* Form input stil */
+.form-control {
+    border-radius: 8px;
+    padding: 8px 12px;
+}
